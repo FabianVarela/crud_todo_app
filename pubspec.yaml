@@ -23,7 +23,6 @@ dependencies:
   flutter_slidable: ^5.2.0
   flutter_web_plugins:
     sdk: flutter
-  foldable: ^1.0.5
   freezed_annotation: ^3.1.0
   google_fonts: ^9.0.0
   hooks_riverpod: ^3.5.0
