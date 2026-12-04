@@ -170,7 +170,10 @@ void main() {
             of: find.byType(GridView),
             matching: find.byType(CustomMouseRegion),
           ),
-          matching: find.byType(MouseRegion),
+          matching: find.byWidgetPredicate((widget) {
+            return widget is MouseRegion &&
+                widget.cursor == SystemMouseCursors.click;
+          }),
         );
         expect(foundMouseRegion, findsOneWidget);
 
