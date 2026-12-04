@@ -1,7 +1,7 @@
 import 'package:crud_todo_app/common/adaptive_contextual_layout.dart';
 import 'package:crud_todo_app/dependency/dependency.dart';
+import 'package:duo_kit/duo_kit.dart';
 import 'package:flutter/foundation.dart';
-import 'package:foldable/foldable.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -17,8 +17,7 @@ final class TodoApp extends ConsumerWidget {
     final todoRouterDelegate = ref.watch(crudTodoRouterDelegateProvider);
     final todoInfoParser = ref.watch(crudTodoInformationParserProvider);
 
-    return FoldableProvider(
-      bridgeMode: .full,
+    return FoldBridge(
       child: MaterialApp.router(
         theme: ThemeData(
           visualDensity: VisualDensity.adaptivePlatformDensity,
