@@ -79,13 +79,7 @@ final class CrudTodoRouterDelegate extends RouterDelegate<CrudTodoConfig>
     var pages = <Page<dynamic>>[
       if (is404)
         const UnknownPage()
-      else if (isShowingCategoryForm) ...[
-        CategoryPage(
-          onAddCategory: () => isShowingCategoryForm = true,
-          onGoToDetail: (catId) => categoryId = catId,
-        ),
-        const AddCategoryPage(),
-      ] else ...[
+      else ...[
         if (hasFold)
           CategoryTodoSplitPage(
             categoryId: categoryId,
@@ -93,19 +87,22 @@ final class CrudTodoRouterDelegate extends RouterDelegate<CrudTodoConfig>
             onGoToDetail: (catId) => categoryId = catId,
             onGoToTodo: (catId, todoId) => setTodo(todoId, isSelected: true),
           )
-        else ...[
+        else
           CategoryPage(
             onAddCategory: () => isShowingCategoryForm = true,
             onGoToDetail: (catId) => categoryId = catId,
           ),
-          if (categoryId != null)
+        if (isShowingCategoryForm)
+          const AddCategoryPage()
+        else ...[
+          if (!hasFold && categoryId != null)
             TodoPage(
               categoryId: categoryId!,
               onGoToTodo: (catId, todoId) => setTodo(todoId, isSelected: true),
             ),
+          if (categoryId != null && isTodoSelected)
+            FormTodoPage(categoryId: categoryId!, todoId: todoId),
         ],
-        if (categoryId != null && isTodoSelected)
-          FormTodoPage(categoryId: categoryId!, todoId: todoId),
       ],
     ];
 
