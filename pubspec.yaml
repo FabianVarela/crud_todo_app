@@ -20,7 +20,7 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_hooks: ^0.21.4
-  flutter_slidable: ^5.2.0
+  flutter_slidable: ^5.3.0
   flutter_web_plugins:
     sdk: flutter
   freezed_annotation: ^3.1.0
